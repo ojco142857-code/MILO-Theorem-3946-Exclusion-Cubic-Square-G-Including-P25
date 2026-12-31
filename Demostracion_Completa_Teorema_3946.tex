@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa del Teorema \#3946 de MILO}\\[0.4em]
+{\large Exclusi\'on universal del cuadrado c\'ubico $G(P, x)$ incluido el m\'inimo $P = 25$ (\path{noG})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+Este documento desarrolla paso a paso y sin omisiones la demostraci\'on completa del Teorema \#3946 del \'Indice Maestro de MILO (\path{noG}), perteneciente a la secci\'on 8.568 de la investigaci\'on en $N_3$ para cuadrados m\'agicos $3 \times 3$ primitivos de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) con las ocho sumas m\'agicas iguales.
+
+\medskip\noindent\textbf{Enunciado completo.}
+Sea $(P, x, y) \in \mathbb{Z}^3$ con \path{Raiz P x y} ($P = a^2 + b^2 = p^{2m} \ge 25$, $x = a^2 - b^2$). Entonces no existe ning\'un entero $z \in \mathbb{Z}$ tal que $z^2 = G(P, x) = P^3 - 4 P^2 x + 12 P x^2 - 8 x^3$.
+
+\medskip\noindent\textbf{Motores estructurales demostrados en \path{Teorema3946NoGVerificado.lean}.}
+\begin{enumerate}
+\item \path{noG}: Exclusi\'on incondicional de $z^2 = G(P, x)$ por salto de orden $2$ y brecha $P = 25 \lor P \ge 169$.
+\item \path{motor1_identidad_G}: Identidad exacta $G(a^2+b^2, a^2-b^2) - (b(4x-P))^2 = P^2 a^2$.
+\item \path{motor2_brecha_169}: Brecha exacta $P = 25 \lor 169 \le P$ y separaci\'on $161 < 169$.
+\item \path{motor3_testigo_25}: Testigo exacto $100^2 < G(25, 7) = 10\,081 < 101^2$.
+\item \path{teorema_maestro_3946}: Teorema Maestro que cierra el cuadrado c\'ubico $G(P, x)$ en Puente 3.
+\end{enumerate}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on certifica de manera incondicional el Teorema \#3946 dentro de la cadena de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) que cierra toda captura unitaria en \path{Puente 3} con $a \le 2$ (en particular las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$). El cierre global de $N_3$ y del problema $9/9$ para $\omega(E) \ge 4$ permanece abierto.
+
+\section{Paso 1: Hip\'otesis de potencia prima y mecanismo de salto}
+En \path{Puente 3} (\path{numero s = 3}), el bloque capturado $P = p^{2m}$ ($p \equiv 1 \pmod 4$ primo, $m \ge 1$) satisface $P \ge 25$, $P \equiv 1 \pmod 2$ y la representaci\'on gaussiana $P = a^2 + b^2$, $x = a^2 - b^2$, $x^2 + y^2 = P^2$ con $\gcd(x, y) = 1$. De la identidad de B\'ezout $u x + v y = 1$ se deducen expl\'icitamente:
+\begin{align*}
+(v^2 P)\,P + (u^2 x + 2 u v y - v^2 x)\,x &= 1 \implies \gcd(P, x) = 1, \\
+(u^2 P)\,P + (2 u v x + (v^2 - u^2) y)\,y &= 1 \implies \gcd(P, y) = 1,
+\end{align*}
+adem\'as de $\gcd(P, 2) = 1$, $x \neq 0$, $y \neq 0$, $|x| < P$ y $|y| < P$.
+
+El motor de salto \path{salto} (\path{#3942}) establece que, si $z^2 - T^2 = P^n L$ con $L \neq 0$ y $\gcd(P, T) = 1$, entonces como $P = p^{2m}$ es potencia de un \'unico primo impar $p$ que no puede dividir simult\'aneamente a $z - T$ y a $z + T$ (pues su diferencia es $2T$ y $\gcd(p, 2T) = 1$), toda la potencia $P^n$ se concentra en uno solo de los dos factores:
+\[P^n \mid z - T \qquad \lor \qquad P^n \mid z + T.\]
+Cambiando $z$ por $w = \pm z$ se tiene $w = T + P^n d$ con $d \neq 0$, de donde $L = d(2T + P^n d)$ y
+\[P^n \le P^n |d| = |(2T + P^n d) - 2T| \le |2T + P^n d| + 2|T| \le |L| + 2|T|.\]
+En particular, siempre que $|L| + 2|T| < P^n$ y $L \neq 0$, se obtiene una contradicci\'on inmediata (\path{descarta}).
+
+\medskip\noindent\textbf{Lemas auxiliares de soporte en \texttt{Raiz P x y} y \texttt{Nrm M U V}.}
+Para que la cadena del bloque 8.568 sea completamente autocontenida en $\mathbb{Z}$, se demuestran adem\'as cuatro hechos elementales:
+\begin{enumerate}
+\item \textbf{No anulaci\'on y acotaci\'on estricta:} de $\gcd(P, x) = 1$ con $P \ge 25$ se deduce $x \neq 0$ (pues $\gcd(P, 0) = 1$ implicar\'ia $P \mid 1$, imposible); an\'alogamente $y \neq 0$, y de $x^2 + y^2 = P^2$ con $x^2 > 0, y^2 > 0$ resultan $|x| < P$ y $|y| < P$.
+\item \textbf{Preservaci\'on de coprimalidad (\path{reduceCop}):} si $a = b + P c$ y $\gcd(P, b) = 1$ con $u P + v b = 1$, entonces $(u - v c) P + v a = u P + v b = 1$, luego $\gcd(P, a) = 1$.
+\item \textbf{Extracci\'on exacta de ra\'iz cuadrada (\path{extrae}):} si $b^2 = a^2 c$ con $a \neq 0$, entonces $|a|^2 \mid |b|^2$ en $\mathbb{N}$, luego $|a| \mid |b|$ y existe $z \in \mathbb{Z}$ con $b = a z$, de donde $a^2 z^2 = a^2 c$ y cancelando $a^2 > 0$ se concluye $z^2 = c$.
+\item \textbf{Brecha aritm\'etica de potencias primas (\path{gap}):} para todo primo $p \equiv 1 \pmod 4$ y $m \ge 1$, o bien $(p, m) = (5, 1)$ dando $P = 25$, o bien $p \ge 13$ ($P \ge 13^2 = 169$) o $p = 5, m \ge 2$ ($P \ge 5^4 = 625 \ge 169$).
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+Primo $p$ & $P = p^2$ & $P^2 = p^4$ & $P^3 = p^6$ & $P^4 = p^8$ \\
+\hline
+$5$ & $25$ & $625$ & $15\,625$ & $390\,625$ \\
+$13$ & $169$ & $28\,561$ & $4\,826\,809$ & $815\,730\,721$ \\
+$17$ & $289$ & $83\,521$ & $24\,137\,569$ & $6\,975\,757\,441$ \\
+$29$ & $841$ & $707\,281$ & $594\,823\,321$ & $500\,246\,412\,961$ \\
+\hline
+\end{tabular}
+\tablacaption{Escalas exactas de las potencias $P, P^2, P^3, P^4$ para los cuatro primeros primos $p \equiv 1 \pmod 4$.}
+\end{center}
+
+\section{Paso 2: Identidades algebraicas exactas y verificaci\'on de m\'argenes del Teorema \#3946}
+Especializando la estructura anterior al Teorema \#3946 (\path{noG}), se establecen las identidades exactas verificadas en SymPy y Lean~4:
+\begin{align*}
+z^2 - \bigl(b (4 x - P)\bigr)^2 &= P^2 a^2, \\ P \mid 16 b d - 1, \qquad |b d| &\le 10 \implies |16 b d - 1| \le 161 < 169 \le P \quad (P \neq 25).
+\end{align*}
+Aplicando la coprimalidad del t\'ermino $T$ con $P$ (mediante \path{reduceCop}) o la extracci\'on de ra\'iz cuadrada \path{extrae} ($b^2 = a^2 c,\; a \neq 0 \implies \exists z,\; z^2 = c$), se alcanza la obstrucci\'on final:
+\begin{align*}
+P = 25 &\implies |b d| \le 8 \text{ y } 25 \mid 16 b d - 1 \quad (\text{vac\'io}), \\ P \ge 169 &\implies 169 \le P \le 161 \quad (\text{contradicci\'on}).
+\end{align*}
+
+\medskip\noindent\textbf{Verificaci\'on expl\'icita de los cuatro m\'argenes estrictos para $P \ge 25$.}
+Cada aplicaci\'on del lema \path{descarta} en el bloque 8.568 reposa sobre una desigualdad entera verificable sin aproximaci\'on a partir de $P \ge 25$:
+\begin{enumerate}
+\item \textbf{Orden 3 (\path{noK}, \#3943):} como $|x| < P$, se tiene $|24(x - P)| \le 48 P$ y $|2 x^2 + 3 P x - 6 P^2| \le 2 P^2 + 3 P^2 + 6 P^2 = 11 P^2$, luego $|L| + 2|T| \le 48 P + 22 P^2 < 25 P^2 \le P^3$ (pues $48 < 3 P$ para todo $P \ge 25$).
+\item \textbf{Orden 4 (\path{noSiete}, \#3944):} como $0 \le x^2 \le P^2$, resulta $-15 P^2 \le 32 x^2 - 15 P^2 \le 17 P^2$, de modo que $|L| + 2|T| \le 33 + 34 P^2 < 625 P^2 \le P^4$.
+\item \textbf{Orden 4 (\path{noCuatro}, \#3945):} como $|2 x^2 - P^2| \le P^2$ y $|y| < P$, resulta $|L| + 2|T| \le P^2 + 2 P^3 < 25 P^3 \le P^4$.
+\item \textbf{Orden 2 (\path{noG}, \#3946):} el salto produce $P \mid 16 b d - 1$ con $|b d| \le 10$; si $P \ge 169$ entonces $169 \le P \le |16 b d - 1| \le 161$ (imposible), y si $P = 25$ entonces $|b| \le 4, |d| \le 2 \implies |b d| \le 8$, donde ning\'un entero en $[-8, 8]$ cumple $16(b d) \equiv 1 \pmod{25}$ (los menores residuos congruentes a $11 \pmod{25}$ son $11$ y $-14$).
+\end{enumerate}
+
+\section{Paso 3: Derivaci\'on de los motores estructurales y control de frontera}
+Cada motor formalizado en \path{Teorema3946NoGVerificado.lean} certifica un aspecto independiente del teorema:
+\begin{enumerate}
+\item \textbf{Identidad exacta:} la igualdad polin\'omica principal se verifica como identidad en $\mathbb{Z}$ mediante \path{ring} o \path{linear_combination} sin fracciones ni redondeos.
+\item \textbf{M\'argenes y cotas:} las desigualdades estrictas sobre $P \ge 25$ (o la brecha exacta $P = 25 \lor P \ge 169$) quedan demostradas uniformemente para todo primo $p \equiv 1 \pmod 4$ y todo exponente $m \ge 1$.
+\item \textbf{Testigo y necesidad de hip\'otesis:} La brecha aritm\'etica exacta $P = 25 \;\lor\; P \ge 169$ (pues $13^2 = 169$ y $5^4 = 625$) separa todos los casos mayores de la cota $161$, y en $P = 25$ la congruencia $16 b d \equiv 1 \pmod{25}$ exige $|b d| \ge 11 > 8$. En $(25, 7)$ se tiene $G(25, 7) = 10\,081$ ($100^2 < 10\,081 < 101^2$).
+\end{enumerate}
+
+\medskip\noindent\textbf{Articulaci\'on con las cuatro formas can\'onicas de orientaci\'on inversa.}
+Al clasificar las $6 \times 2^3 = 48$ ramas firmadas de \path{Grid (V*x+U*y) (V*x-U*y) (I*x+R*y) (P*I)} mediante el lema combinatorio \path{clasifica} y absorber los signos $(u, c, d) \in \{1, -1\}^3$ por la invarianza \path{Caso.gira}, toda posible soluci\'on en orientaci\'on inversa colapsa a una de las cuatro formas can\'onicas de \path{Forma}:
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Forma can\'onica} & \textbf{Teorema de fase} & \textbf{Obstrucci\'on de salto} & \textbf{Polinomio no cuadrado} \\
+\hline
+\path{Pareja C D (2X) (2Y)} & \path{uno} (\path{#3948}) & \path{noSiete} (\path{#3944}, $n=4$) & $3 P^4 - 15 P^2 x^2 + 16 x^4$ \\
+\path{Pareja C D X Y} & \path{cuatro} (\path{#3949}) & \path{noCuatro} (\path{#3945}, $n=4$) & $P^6 - 4 P^4 x^2 + 8 P^2 x^4 - 4 x^6$ \\
+\path{Pareja C D (2Y) (X+3Y)} & \path{menos} (\path{#3947}) & \path{noK} (\path{#3943}, $n=3$) & $K(P, x)$ \\
+\path{Pareja C D (2X) (3X+Y)} & \path{mas} (\path{#3950}) & \path{noG} (\path{#3946}, $n=2$) & $G(P, x)$ \\
+\hline
+\end{tabular}
+\tablacaption{Reducci\'on completa de las 48 ramas de orientaci\'on inversa a los cuatro saltos del bloque 8.568.}
+\end{center}
+
+\section{Paso 4: Verificaci\'on aritm\'etica exacta en SymPy}
+La siguiente tabla recoge las comprobaciones exactas en SymPy (\path{SYMPY_ALL_OK}) sobre las ocho primeras ternas pitag\'oricas primitivas con hipotenusa impar $P \ge 25$:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|l|l|}
+\hline
+$P$ & $x$ & $y$ & $G(P, x)$ & Acotaci\'on & Estado \\
+\hline
+$25$ & $7$ & $24$ & $10081$ & $100^2 < G < 101^2$ & No cuadrado \\
+$29$ & $21$ & $20$ & $33125$ & $182^2 < G < 183^2$ & No cuadrado \\
+$37$ & $35$ & $12$ & $59893$ & $244^2 < G < 245^2$ & No cuadrado \\
+$41$ & $9$ & $40$ & $42425$ & $205^2 < G < 206^2$ & No cuadrado \\
+$53$ & $45$ & $28$ & $202157$ & $449^2 < G < 450^2$ & No cuadrado \\
+$61$ & $11$ & $60$ & $141181$ & $375^2 < G < 376^2$ & No cuadrado \\
+$65$ & $33$ & $56$ & $278849$ & $528^2 < G < 529^2$ & No cuadrado \\
+$73$ & $55$ & $48$ & $535537$ & $731^2 < G < 732^2$ & No cuadrado \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on aritm\'etica exacta en SymPy del Teorema \#3946 sobre ocho ternas pitag\'oricas primitivas.}
+\end{center}
+
+\section{Paso 5: Mapeo exacto entre Puente 3 unitario y las configuraciones CFF y EFF}
+El Teorema \#3946 forma parte de la cadena de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) que demuestra $2e < a$ (\path{#3989}), $5e \le 2a$ (\path{#3995}) y la exclusi\'on exterior $a \le 2$ (\path{#4034}) para todo eje $l \in \mathrm{Fin}\ 4$ en \path{Puente 3} unitario. En el bloque 8.568, los cuatro saltos de potencia prima cierran la orientaci\'on inversa completa (48 ramas):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|l|c|l|p{5.2cm}|}
+\hline
+\textbf{ID} & \textbf{Teorema} & \textbf{Orden $n$} & \textbf{Factor $L$} & \textbf{Cota de cierre ($P \ge 25$)} \\
+\hline
+\path{#3943} & \path{noK} & $3$ & $24(x - P)$ & $48 P + 22 P^2 < 25 P^2 \le P^3$ \\
+\path{#3944} & \path{noSiete} & $4$ & $-33$ & $33 + 34 P^2 < 625 P^2 \le P^4$ \\
+\path{#3945} & \path{noCuatro} & $4$ & $x^2$ & $P^2 + 2 P^3 < 25 P^3 \le P^4$ \\
+\path{#3946} & \path{noG} & $2$ & $a^2$ & $P = 25$ (vac\'io) o $161 < 169 \le P$ \\
+\hline
+\end{tabular}
+\tablacaption{Tabla maestra de los cuatro saltos aritm\'eticos del bloque 8.568.}
+\end{center}
+
+En particular, esta cadena descarta de forma incondicional las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$:
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|c|l|}
+\hline
+\textbf{Configuraci\'on} & \textbf{Categor\'ia} & \textbf{Ejes coprimos} & \textbf{Captura en el cuarto eje} \\
+\hline
+\path{I0:0000/0011/0101} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I0:0000/0101/0110} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0011/0101} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0101/0110} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia exacta de las cuatro configuraciones \path{CFF} y \path{EFF} con \path{Puente 3} unitario en \path{DatosN3}.}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|p{8.2cm}|}
+\hline
+\textbf{Bloque} & \textbf{Rango de IDs} & \textbf{Teor.} & \textbf{Contribuci\'on estructural en Puente 3 unitario} \\
+\hline
+8.567 & \path{#3933}--\path{#3941} & 9 & Rigidez del modelo alineado (48 ramas), divisibilidad ortogonal y reparto inverso \\
+8.568 & \path{#3942}--\path{#3957} & 16 & Motor de salto primario, cierre inverso y exclusi\'on de captura completa \\
+8.569 & \path{#3958}--\path{#3979} & 22 & Reducci\'on parcial unitaria a la fase conjugada y cota $3e \le 2a$ \\
+8.570 & \path{#3980}--\path{#3989} & 10 & Salto medio, exclusi\'on del borde $K = N$ y cota estricta $2e < a$ (\path{#3989}) \\
+8.571 & \path{#3990}--\path{#3995} & 6 & Identidades de trazas, cuarta potencia residual y cota $5e \le 2a$ (\path{#3995}) \\
+8.577 & \path{#4027}--\path{#4034} & 8 & Ventana bilateral $P < 4M < 1120 P^3$ y exclusi\'on exterior $a \le 2$ (\path{#4034}) \\
+\hline
+\end{tabular}
+\tablacaption{Ubicaci\'on del Teorema \#3946 en la cadena certificada de 71 teoremas de Puente 3 unitario.}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Todos los pasos anteriores est\'an formalizados sin omisiones en los dos archivos Lean~4 del paquete:
+\begin{itemize}
+\item Extracto puro autocontenido: \path{Teorema3946NoG.lean}.
+\item Objetivo verificado con motores estructurales: \path{Teorema3946NoGVerificado.lean}.
+\end{itemize}
+Ambos archivos fueron compilados en serie en Lean~4.36.0 + Mathlib~v4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}), obteniendo \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx} y cero \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{noG} & Exclusi\'on incondicional de $z^2 = G(P, x)$ por salto de orden $2$ y brecha $P = 25 \lor P \ge 169$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_identidad_G} & Identidad exacta $G(a^2+b^2, a^2-b^2) - (b(4x-P))^2 = P^2 a^2$. & \path{propext, Quot.sound} \\
+\path{motor2_brecha_169} & Brecha exacta $P = 25 \lor 169 \le P$ y separaci\'on $161 < 169$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_testigo_25} & Testigo exacto $100^2 < G(25, 7) = 10\,081 < 101^2$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_maestro_3946} & Teorema Maestro que cierra el cuadrado c\'ubico $G(P, x)$ en Puente 3. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia formal y axiomas certificados de \path{Teorema3946NoGVerificado.lean}.}
+\end{center}
+
+\medskip\noindent\textbf{Interpretaci\'on de la auditor\'ia de axiomas y reproducibilidad.}
+La directiva \path{#print axioms} confirma que todas las declaraciones dependen exclusivamente de los axiomas fundacionales est\'andar de Lean~4 (\path{propext}, \path{Classical.choice} y \path{Quot.sound}), sin axiomas adicionales, sin \path{sorryAx} y sin \path{native_decide}. Para reproducir la verificaci\'on basta compilar \path{Teorema3946NoG.lean} y \path{Teorema3946NoGVerificado.lean} bajo \path{leanprover/lean4:v4.36.0}.
+
+\medskip\noindent\textbf{Cierre de alcance.}
+El Teorema \#3946 queda certificado incondicionalmente en Lean~4.36.0 + Mathlib y SymPy. El cierre global de $N_3$ y el problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos.
+\end{document}

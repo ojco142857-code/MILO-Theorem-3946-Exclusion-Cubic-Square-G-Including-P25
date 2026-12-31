@@ -1,0 +1,18 @@
+Teorema #3946 de MILO (noG)
+Fecha: 2026-12-31 (Honda, Tolima, Colombia)
+Toolchain: leanprover/lean4:v4.36.0
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+STDOUT_1:
+
+STDOUT_2:
+'Teorema3946NoGVerificado.noG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3946NoGVerificado.motor1_identidad_G' depends on axioms: [propext, Quot.sound]
+'Teorema3946NoGVerificado.motor2_brecha_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3946NoGVerificado.motor3_testigo_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3946NoGVerificado.teorema_maestro_3946' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR_1:
+
+STDERR_2:
+

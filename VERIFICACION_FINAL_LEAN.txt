@@ -1,0 +1,13 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — 231_Teorema_3946_NoG_Salto8568
+Fecha local: 2026-12-31 (Honda, Tolima, Colombia)
+LEAN_NUM_THREADS=1 | lean -j 1
+Teorema3946NoG.lean EXIT_CODE=0
+Teorema3946NoGVerificado.lean EXIT_CODE=0
+sorry: 0 | sorryAx: 0 | native_decide: 0
+
+=== Salida de #print axioms (Teorema3946NoGVerificado.lean) ===
+'Teorema3946NoGVerificado.noG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3946NoGVerificado.motor1_identidad_G' depends on axioms: [propext, Quot.sound]
+'Teorema3946NoGVerificado.motor2_brecha_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3946NoGVerificado.motor3_testigo_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3946NoGVerificado.teorema_maestro_3946' depends on axioms: [propext, Classical.choice, Quot.sound]
